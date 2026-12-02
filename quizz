@@ -1,0 +1,2472 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Твій перший день у SJ Profil — Ситуаційний квіз для студентів</title>
+  <!-- Підключення шрифту Inter для чіткої типографіки на смартфонах та проєкторах -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       Темна молодіжна тема SJ Profil Ukraine з неоновими підсвітками
+       ========================================================================== */
+    :root {
+      --color-primary: #26D0CE;       /* Неоново-бірюзовий акцент */
+      --color-primary-deep: #2E4346;  /* Фірмовий темно-бірюзовий */
+      --color-accent: #FF2E4C;        /* Неоново-червоний (похідний від #A71B29) */
+      --color-accent-deep: #A71B29;
+      --color-bg: #0D1517;            /* Глибокий темний фон */
+      --color-surface: #152124;       /* Картки */
+      --color-surface-soft: #1C2B2F;  /* Вкладені блоки */
+      --color-text: #F2F7F7;          /* Світлий контрастний текст */
+      --color-muted: #9CB2B6;         /* Приглушений текст */
+      --color-border: rgba(38, 208, 206, 0.22);
+      --color-focus: #26D0CE;
+
+      --neon-teal-glow: 0 0 18px rgba(38, 208, 206, 0.35);
+      --neon-red-glow: 0 0 20px rgba(255, 46, 76, 0.38);
+      --sticker-amber: #FFB800;
+
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --shadow-card: 0 18px 45px rgba(0, 0, 0, 0.55), 0 0 24px rgba(38, 208, 206, 0.08);
+      --shadow-sticker: 0 10px 26px rgba(0, 0, 0, 0.55), 0 0 16px rgba(38, 208, 206, 0.25);
+      --transition-fast: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      --transition-bounce: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Режим проєктора: збільшує шрифти та контрастні відступи для великого екрана */
+    body.projector-mode {
+      font-size: 19px;
+    }
+
+    body.projector-mode .app-container {
+      max-width: 1040px;
+    }
+
+    body.projector-mode .card {
+      padding: 2.75rem;
+    }
+
+    body.projector-mode .question-title {
+      font-size: 1.9rem;
+    }
+
+    body.projector-mode .option-btn {
+      padding: 1.25rem 1.4rem;
+      font-size: 1.15rem;
+    }
+
+    /* ==========================================================================
+       Базові стилі
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--color-bg);
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(255, 46, 76, 0.14) 0%, transparent 36%),
+        radial-gradient(circle at 88% 82%, rgba(38, 208, 206, 0.14) 0%, transparent 40%),
+        radial-gradient(rgba(38, 208, 206, 0.12) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+      color: var(--color-text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--color-focus);
+      outline-offset: 3px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       Верхня панель бренду та керування
+       ========================================================================== */
+    .topbar {
+      background-color: rgba(13, 21, 23, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--color-border);
+      padding: 0.75rem 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .brand-slot {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-placeholder {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--color-surface);
+      border: 1px solid rgba(38, 208, 206, 0.35);
+      box-shadow: 0 0 12px rgba(38, 208, 206, 0.12);
+      color: var(--color-text);
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+    }
+
+    .logo-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--color-primary-deep) 45%, var(--color-accent) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       Контейнер та картки з неоновим контуром
+       ========================================================================== */
+    .app-container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 1.25rem 0.9rem 3.5rem;
+      transition: max-width var(--transition-fast);
+      position: relative;
+    }
+
+    .card {
+      background-color: var(--color-surface);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem 1.25rem;
+      box-shadow: var(--shadow-card);
+      border: 1.5px solid rgba(38, 208, 206, 0.28);
+      position: relative;
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 2.35rem;
+      }
+    }
+
+    .fade-slide-in {
+      animation: fadeSlideIn 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes stickerPopIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.5) rotate(-14deg);
+      }
+      70% {
+        opacity: 1;
+        transform: scale(1.07) rotate(3deg);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(var(--sticker-rot, -3deg));
+      }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% {
+        transform: translateY(0) rotate(var(--sticker-rot, -3deg));
+      }
+      50% {
+        transform: translateY(-6px) rotate(calc(var(--sticker-rot, -3deg) + 2deg));
+      }
+    }
+
+    @keyframes pulseScore {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.14); }
+      100% { transform: scale(1); }
+    }
+
+    .score-pop {
+      animation: pulseScore 0.35s ease-out;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fade-slide-in,
+      .sticker-badge,
+      .sticker-float,
+      .score-pop {
+        animation: none !important;
+      }
+    }
+
+    /* ==========================================================================
+       Стікери у фірмовому стилі SJ Profil (біла висічка + неонове світіння)
+       ========================================================================== */
+    .sticker-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      padding: 5px;
+      border-radius: 22px;
+      box-shadow: var(--shadow-sticker);
+      transform: rotate(var(--sticker-rot, -3deg));
+      transition: transform var(--transition-bounce), box-shadow var(--transition-fast);
+      user-select: none;
+    }
+
+    .sticker-badge:hover {
+      transform: scale(1.06) rotate(0deg);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65), 0 0 24px rgba(38, 208, 206, 0.5);
+    }
+
+    .sticker-float {
+      animation: floatSlow 4.2s ease-in-out infinite;
+    }
+
+    .sticker-pop {
+      animation: stickerPopIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .hero-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-stickers-cluster {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       Кнопки з неоновим ефектом
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 0.88rem 1.45rem;
+      border-radius: var(--radius-md);
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-bounce), box-shadow var(--transition-fast), opacity var(--transition-fast);
+      min-height: 52px;
+      text-decoration: none;
+      user-select: none;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--color-accent) 0%, #D91E3A 100%);
+      color: #FFFFFF;
+      box-shadow: var(--neon-red-glow);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: 0 0 28px rgba(255, 46, 76, 0.6);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, #169B99 0%, #26D0CE 100%);
+      color: #081214;
+      box-shadow: var(--neon-teal-glow);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      box-shadow: 0 0 28px rgba(38, 208, 206, 0.55);
+    }
+
+    .btn-outline {
+      background-color: rgba(28, 43, 47, 0.7);
+      color: var(--color-text);
+      border-color: rgba(38, 208, 206, 0.45);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background-color: rgba(38, 208, 206, 0.14);
+      border-color: var(--color-primary);
+      box-shadow: 0 0 14px rgba(38, 208, 206, 0.25);
+    }
+
+    .btn-sm {
+      min-height: 40px;
+      padding: 0.42rem 0.85rem;
+      font-size: 0.85rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-projector-active {
+      background-color: var(--color-primary);
+      color: #081214;
+      box-shadow: var(--neon-teal-glow);
+    }
+
+    /* ==========================================================================
+       Початковий екран
+       ========================================================================== */
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(38, 208, 206, 0.12);
+      color: var(--color-primary);
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 0.42rem 0.95rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+      border: 1px solid rgba(38, 208, 206, 0.35);
+      box-shadow: 0 0 14px rgba(38, 208, 206, 0.15);
+    }
+
+    .hero-title {
+      font-size: clamp(1.85rem, 4.4vw, 2.7rem);
+      font-weight: 800;
+      color: #FFFFFF;
+      text-shadow: 0 0 24px rgba(38, 208, 206, 0.25);
+      line-height: 1.15;
+      margin-bottom: 0.45rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.08rem, 2.3vw, 1.3rem);
+      font-weight: 700;
+      color: var(--color-accent);
+      text-shadow: 0 0 16px rgba(255, 46, 76, 0.35);
+      margin-bottom: 1.15rem;
+    }
+
+    .hero-intro {
+      font-size: 1.06rem;
+      color: var(--color-text);
+      margin-bottom: 1.45rem;
+      max-width: 65ch;
+    }
+
+    .themes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.8rem;
+      margin-bottom: 1.45rem;
+    }
+
+    @media (min-width: 600px) {
+      .themes-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .theme-pill {
+      background-color: var(--color-surface-soft);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.5rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--color-text);
+      border: 1px solid rgba(38, 208, 206, 0.22);
+      transition: transform var(--transition-bounce), border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .theme-pill:hover {
+      transform: translateY(-4px);
+      border-color: var(--color-primary);
+      box-shadow: var(--neon-teal-glow);
+    }
+
+    .theme-pill-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #081214;
+    }
+
+    .theme-pill:nth-child(1) .theme-pill-icon { background: #26D0CE; box-shadow: 0 0 14px rgba(38, 208, 206, 0.45); }
+    .theme-pill:nth-child(2) .theme-pill-icon { background: #38BDF8; box-shadow: 0 0 14px rgba(56, 189, 248, 0.45); }
+    .theme-pill:nth-child(3) .theme-pill-icon { background: #FFB800; box-shadow: 0 0 14px rgba(255, 184, 0, 0.45); }
+    .theme-pill:nth-child(4) .theme-pill-icon { background: #FF2E4C; color: #FFFFFF; box-shadow: 0 0 14px rgba(255, 46, 76, 0.45); }
+
+    .note-box {
+      background-color: var(--color-surface-soft);
+      border-left: 4px solid var(--color-primary);
+      padding: 0.9rem 1.1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      color: var(--color-muted);
+      margin-bottom: 1.65rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    @media (max-width: 540px) {
+      .hero-actions .btn {
+        width: 100%;
+      }
+    }
+
+    /* ==========================================================================
+       Екран запитань
+       ========================================================================== */
+    .quiz-status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .step-label {
+      color: var(--color-primary);
+    }
+
+    .score-pill {
+      background: rgba(38, 208, 206, 0.14);
+      color: var(--color-primary);
+      border: 1px solid rgba(38, 208, 206, 0.4);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-weight: 700;
+      box-shadow: 0 0 14px rgba(38, 208, 206, 0.2);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background-color: var(--color-surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1.6rem;
+      border: 1px solid rgba(38, 208, 206, 0.2);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--color-primary), #38BDF8, var(--color-accent));
+      box-shadow: 0 0 14px rgba(38, 208, 206, 0.55);
+      border-radius: 999px;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .question-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      background-color: rgba(38, 208, 206, 0.12);
+      border: 1px solid rgba(38, 208, 206, 0.3);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+
+    .question-title {
+      font-size: clamp(1.35rem, 3vw, 1.7rem);
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.25;
+      margin-bottom: 0.65rem;
+    }
+
+    .question-scenario {
+      font-size: 1.06rem;
+      color: var(--color-text);
+      margin-bottom: 1.5rem;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background-color: var(--color-surface-soft);
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--color-text);
+      transition: border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-bounce);
+      min-height: 58px;
+    }
+
+    .option-btn:hover {
+      border-color: var(--color-primary);
+      background-color: #22353A;
+      transform: translateX(4px);
+    }
+
+    .option-btn.selected {
+      background-color: rgba(38, 208, 206, 0.14);
+      border-color: var(--color-primary);
+      box-shadow: 0 0 20px rgba(38, 208, 206, 0.25), inset 0 0 0 1px var(--color-primary);
+      transform: translateX(4px);
+    }
+
+    .option-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background-color: var(--color-surface);
+      border: 1.5px solid rgba(38, 208, 206, 0.35);
+      color: var(--color-primary);
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .option-btn.selected .option-letter {
+      background-color: var(--color-primary);
+      border-color: var(--color-primary);
+      color: #081214;
+      box-shadow: 0 0 12px rgba(38, 208, 206, 0.55);
+    }
+
+    .option-text {
+      flex: 1;
+      line-height: 1.48;
+    }
+
+    .feedback-panel {
+      background: linear-gradient(135deg, rgba(38, 208, 206, 0.14) 0%, var(--color-surface-soft) 100%);
+      border-left: 5px solid var(--color-primary);
+      border-radius: var(--radius-md);
+      padding: 1.2rem 1.35rem;
+      margin-bottom: 1.5rem;
+      animation: fadeSlideIn 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 0 18px rgba(38, 208, 206, 0.12);
+    }
+
+    .feedback-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .feedback-points {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--color-primary);
+      color: #081214;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      box-shadow: 0 0 14px rgba(38, 208, 206, 0.4);
+    }
+
+    .feedback-text {
+      font-size: 1.02rem;
+      font-weight: 500;
+      color: var(--color-text);
+    }
+
+    .quiz-nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .keyboard-hint {
+      margin-top: 1rem;
+      font-size: 0.82rem;
+      color: var(--color-muted);
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .keyboard-hint {
+        display: none;
+      }
+    }
+
+    .kbd {
+      display: inline-block;
+      padding: 0.1rem 0.42rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background-color: var(--color-surface-soft);
+      border: 1px solid rgba(38, 208, 206, 0.35);
+      border-radius: 6px;
+      color: var(--color-primary);
+    }
+
+    /* ==========================================================================
+       Екран результату
+       ========================================================================== */
+    .completion-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background-color: rgba(38, 208, 206, 0.16);
+      border: 1px solid var(--color-primary);
+      color: var(--color-primary);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.4rem 0.95rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 0 16px rgba(38, 208, 206, 0.25);
+    }
+
+    .result-hero {
+      text-align: center;
+      padding: 1.85rem 1.25rem;
+      background: radial-gradient(circle at top, rgba(38, 208, 206, 0.14), var(--color-surface-soft) 75%);
+      border-radius: var(--radius-md);
+      margin-bottom: 1.5rem;
+      border: 1.5px solid rgba(38, 208, 206, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .rank-sticker-showcase {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 1.15rem;
+      min-height: 150px;
+    }
+
+    .rank-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--color-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .rank-title {
+      font-size: clamp(1.75rem, 4vw, 2.35rem);
+      font-weight: 800;
+      color: #FFFFFF;
+      text-shadow: 0 0 22px rgba(38, 208, 206, 0.35);
+      margin-bottom: 0.5rem;
+    }
+
+    .score-display {
+      display: inline-block;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      background-color: rgba(255, 46, 76, 0.18);
+      padding: 0.35rem 1.15rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--color-accent);
+      box-shadow: var(--neon-red-glow);
+      margin-bottom: 1rem;
+    }
+
+    .rank-description {
+      font-size: 1.12rem;
+      font-weight: 500;
+      color: var(--color-text);
+      max-width: 52ch;
+      margin: 0 auto 1.35rem;
+    }
+
+    .result-progress-wrap {
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
+    .result-disclaimer {
+      font-size: 0.86rem;
+      color: var(--color-muted);
+      text-align: center;
+      margin-bottom: 1.75rem;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem;
+    }
+
+    /* ==========================================================================
+       Екран відкритого запитання («До розмови»)
+       ========================================================================== */
+    .discussion-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background-color: rgba(255, 46, 76, 0.16);
+      border: 1px solid rgba(255, 46, 76, 0.45);
+      color: #FF758B;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .discussion-textarea,
+    .form-input,
+    .form-select {
+      width: 100%;
+      padding: 0.95rem 1.1rem;
+      border-radius: var(--radius-md);
+      border: 1.5px solid rgba(38, 208, 206, 0.35);
+      background-color: var(--color-surface-soft);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 1.02rem;
+      line-height: 1.5;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .discussion-textarea {
+      min-height: 130px;
+      resize: vertical;
+      margin-bottom: 1.15rem;
+    }
+
+    .discussion-textarea:focus,
+    .form-input:focus,
+    .form-select:focus {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 16px rgba(38, 208, 206, 0.25);
+      outline: none;
+    }
+
+    .discussion-saved-box {
+      background-color: rgba(38, 208, 206, 0.12);
+      border-left: 5px solid var(--color-primary);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .discussion-saved-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    /* ==========================================================================
+       Форма запису на практику / роботу в SJ Profil
+       ========================================================================== */
+    .apply-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    @media (min-width: 600px) {
+      .apply-grid-two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .form-label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--color-primary);
+    }
+
+    .form-error {
+      font-size: 0.85rem;
+      color: #FF6B81;
+      font-weight: 600;
+    }
+
+    .format-pills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .format-pill-btn {
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1.5px solid rgba(38, 208, 206, 0.3);
+      background-color: var(--color-surface-soft);
+      color: var(--color-text);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      min-height: 50px;
+    }
+
+    .format-pill-btn.active {
+      background-color: rgba(38, 208, 206, 0.18);
+      border-color: var(--color-primary);
+      color: #FFFFFF;
+      box-shadow: var(--neon-teal-glow);
+    }
+
+    /* ==========================================================================
+       Модальне вікно (для QR-коду та підтвердження скидання)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(5, 10, 12, 0.78);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+    }
+
+    .modal-box {
+      background-color: var(--color-surface);
+      border-radius: var(--radius-lg);
+      max-width: 440px;
+      width: 100%;
+      padding: 1.65rem;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65), 0 0 24px rgba(38, 208, 206, 0.2);
+      border: 1.5px solid rgba(38, 208, 206, 0.35);
+    }
+
+    .modal-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-text {
+      font-size: 0.96rem;
+      color: var(--color-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+    }
+
+    .qr-wrapper {
+      background: #FFFFFF;
+      padding: 1rem;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      width: fit-content;
+      box-shadow: 0 0 26px rgba(38, 208, 206, 0.45);
+    }
+
+    .qr-url-box {
+      background-color: var(--color-surface-soft);
+      border: 1px solid rgba(38, 208, 206, 0.25);
+      border-radius: 10px;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.8rem;
+      color: var(--color-primary);
+      word-break: break-all;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <!-- Верхня панель із місцем для логотипа SJ Profil та кнопками керування -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-slot">
+        <div class="logo-placeholder" id="brandLogoSlot" aria-label="Логотип SJ Profil Ukraine">
+          <span class="logo-mark" aria-hidden="true">SJ</span>
+          <span>SJ PROFIL</span>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <button
+          type="button"
+          id="openQrModalBtn"
+          class="btn btn-outline btn-sm"
+          title="Показати QR-код для швидкого відкриття на смартфоні"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+            <path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 19h2v2h-2zM19 14h2v2h-2z"></path>
+          </svg>
+          <span>QR для телефону</span>
+        </button>
+
+        <button
+          type="button"
+          id="projectorToggleBtn"
+          class="btn btn-outline btn-sm"
+          aria-pressed="false"
+          title="Збільшити масштаб тексту для демонстрації на великому екрані"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+          <span>Проєктор</span>
+        </button>
+
+        <button
+          type="button"
+          id="restartTopBtn"
+          class="btn btn-outline btn-sm"
+          title="Скинути прогрес і повернутися на початковий екран"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+            <path d="M3 3v5h5"></path>
+          </svg>
+          <span>Спочатку</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-container">
+    <!-- ЕКРАН 1: Початковий екран -->
+    <section id="screenStart" class="card fade-slide-in" aria-labelledby="startTitle">
+      <div class="hero-top-row">
+        <div>
+          <div class="hero-tag">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+              <path d="M2 17l10 5 10-5"></path>
+              <path d="M2 12l10 5 10-5"></path>
+            </svg>
+            <span>Знайомство з робочим середовищем</span>
+          </div>
+          <h1 id="startTitle" class="hero-title">Твій перший день у SJ Profil</h1>
+          <p class="hero-subtitle">Ситуаційний квіз для студентів</p>
+        </div>
+
+        <!-- Декоративні міні-стікери у стилі стікерпаку SJ Profil -->
+        <div class="hero-stickers-cluster" aria-hidden="true">
+          <div class="sticker-badge sticker-float" style="--sticker-rot: -4deg;">
+            <svg width="112" height="72" viewBox="0 0 140 90" fill="none">
+              <rect x="2" y="2" width="136" height="86" rx="18" fill="#182528"/>
+              <path d="M18 22H122M18 68H122" stroke="#26D0CE" stroke-width="3" stroke-dasharray="6 4"/>
+              <text x="70" y="42" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="800" font-size="13">ЗАЯВКА</text>
+              <text x="70" y="59" text-anchor="middle" fill="#FFB800" font-family="Inter, sans-serif" font-weight="800" font-size="13">НА КОНТРОЛІ</text>
+            </svg>
+          </div>
+          <div class="sticker-badge sticker-float" style="--sticker-rot: 4deg; animation-delay: 0.8s;">
+            <svg width="104" height="72" viewBox="0 0 130 90" fill="none">
+              <rect x="2" y="2" width="126" height="86" rx="18" fill="#A71B29"/>
+              <circle cx="24" cy="24" r="6" fill="#FFB800"/>
+              <text x="65" y="43" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="800" font-size="13">ЗАРАЗ</text>
+              <text x="65" y="60" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="800" font-size="13">ПОРАХУЮ!</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <p class="hero-intro">
+        Уяви, що ти вже проходиш практику. Як би ти вчинив у різних робочих ситуаціях? Обирай варіанти, набирай бали й дізнайся своє ігрове звання
+      </p>
+
+      <!-- Тематичні іконки напрямків квізу -->
+      <div class="themes-grid" aria-hidden="true">
+        <div class="theme-pill">
+          <div class="theme-pill-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M2 20h20"></path>
+              <path d="M5 20V8l5 4V8l5 4V4h4v16"></path>
+            </svg>
+          </div>
+          <span>Виробництво</span>
+        </div>
+        <div class="theme-pill">
+          <div class="theme-pill-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </div>
+          <span>Команда</span>
+        </div>
+        <div class="theme-pill">
+          <div class="theme-pill-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M9 18h6"></path>
+              <path d="M10 22h4"></path>
+              <path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2h6c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"></path>
+            </svg>
+          </div>
+          <span>Ідеї</span>
+        </div>
+        <div class="theme-pill">
+          <div class="theme-pill-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+              <polyline points="17 6 23 6 23 12"></polyline>
+            </svg>
+          </div>
+          <span>Зростання</span>
+        </div>
+      </div>
+
+      <div class="note-box">
+        Це гра для розмови про робочі ситуації, а не оцінка твоєї особистості
+      </div>
+
+      <div class="hero-actions">
+        <button type="button" id="startQuizBtn" class="btn btn-primary">
+          <span>Почати квіз</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+
+        <button type="button" id="openApplyFromStartBtn" class="btn btn-secondary">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="8.5" cy="7" r="4"></circle>
+            <line x1="20" y1="8" x2="20" y2="14"></line>
+            <line x1="23" y1="11" x2="17" y2="11"></line>
+          </svg>
+          <span>Запис на практику / роботу</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ЕКРАН 2: Проходження 10 запитань -->
+    <section id="screenQuiz" class="card hidden" aria-live="polite">
+      <div class="quiz-status-bar">
+        <span id="questionCounter" class="step-label">Запитання 1 із 10</span>
+        <span id="answeredCountBadge" class="score-pill">Крок 1 / 10</span>
+      </div>
+
+      <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1" id="quizProgressBar">
+        <div class="progress-fill" id="quizProgressFill" style="width: 10%;"></div>
+      </div>
+
+      <div id="questionCardBody" class="fade-slide-in">
+        <div class="question-meta" id="questionCategory">
+          <span>Робоча ситуація</span>
+        </div>
+        <h2 class="question-title" id="questionTitle">Заголовок запитання</h2>
+        <p class="question-scenario" id="questionScenario">Опис ситуації</p>
+
+        <div class="options-list" id="optionsContainer" role="radiogroup" aria-labelledby="questionTitle">
+          <!-- Варіанти А, Б, В генеруються динамічно -->
+        </div>
+
+        <!-- Короткий коментар після вибору відповіді перед автоматичним переходом -->
+        <div id="feedbackPanel" class="feedback-panel hidden" role="status">
+          <div class="feedback-header">
+            <span class="feedback-points">Коментар до ситуації</span>
+            <span id="autoAdvanceHint" style="font-size: 0.85rem; color: var(--color-primary); font-weight: 700;">Переходимо далі...</span>
+          </div>
+          <p class="feedback-text" id="feedbackText"></p>
+        </div>
+      </div>
+
+      <div class="quiz-nav-footer">
+        <button type="button" id="prevQuestionBtn" class="btn btn-outline">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Назад</span>
+        </button>
+
+        <button type="button" id="nextQuestionBtn" class="btn btn-primary hidden" disabled>
+          <span id="nextBtnLabel">Наступне запитання</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <p class="keyboard-hint" aria-hidden="true">
+        Підказка з клавіатури: натисни <span class="kbd">1</span>, <span class="kbd">2</span> або <span class="kbd">3</span> для вибору відповіді
+      </p>
+    </section>
+
+    <!-- ЕКРАН 3: Підсумок та Ігрове звання -->
+    <section id="screenResult" class="card hidden fade-slide-in" aria-labelledby="resultRankTitle">
+      <div style="text-align: center;">
+        <span class="completion-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span>Квіз завершено • Усі 10 запитань пройдено</span>
+        </span>
+      </div>
+
+      <div class="result-hero">
+        <div class="rank-sticker-showcase" id="resultIconContainer" aria-hidden="true">
+          <!-- Фірмовий стікер звання -->
+        </div>
+
+        <p class="rank-label">Твоє ігрове звання</p>
+        <h2 class="rank-title" id="resultRankTitle">Командний гравець</h2>
+
+        <div class="score-display" id="resultScoreText">14 із 20</div>
+
+        <p class="rank-description" id="resultRankDesc">
+          Ти враховуєш, як твої дії впливають на роботу інших
+        </p>
+
+        <div class="result-progress-wrap">
+          <div class="progress-track" style="margin-bottom: 0.4rem;">
+            <div class="progress-fill" id="resultProgressFill" style="width: 70%;"></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:var(--color-muted); font-weight:600;">
+            <span>0 балів</span>
+            <span>20 балів</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="result-disclaimer">
+        Це ігровий результат за твоїми відповідями в цьому квізі, а не оцінка професійних здібностей
+      </p>
+
+      <div class="result-actions">
+        <button type="button" id="openApplyFromResultBtn" class="btn btn-primary">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="8.5" cy="7" r="4"></circle>
+            <line x1="20" y1="8" x2="20" y2="14"></line>
+            <line x1="23" y1="11" x2="17" y2="11"></line>
+          </svg>
+          <span>Записатися на практику / роботу</span>
+        </button>
+
+        <button type="button" id="toDiscussionBtn" class="btn btn-secondary">
+          <span>До розмови</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+        </button>
+
+        <button type="button" id="retryFromResultBtn" class="btn btn-outline">
+          <span>Пройти ще раз</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ЕКРАН 4: Фінальне відкрите запитання («До розмови») -->
+    <section id="screenDiscussion" class="card hidden fade-slide-in" aria-labelledby="discussionTitle">
+      <span class="discussion-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span>Відкрите запитання для обговорення</span>
+      </span>
+
+      <h2 id="discussionTitle" class="question-title">
+        Що вам найбільше хотілося б дізнатися перед першим днем практики у SJ Profil?
+      </h2>
+
+      <p class="question-scenario" style="font-size: 0.98rem; color: var(--color-muted);">
+        Запиши коротку думку або запитання для себе чи обговорення в аудиторії. Відповідь зберігається локально у браузері та, якщо підключена Google Таблиця, одразу передається туди для обговорення.
+      </p>
+
+      <form id="discussionForm">
+        <label for="discussionInput" class="hidden">Твоя відповідь</label>
+        <textarea
+          id="discussionInput"
+          class="discussion-textarea"
+          placeholder="Наприклад: як відбувається знайомство з наставником у перший день або які завдання дають практикантам..."
+          maxlength="500"
+        ></textarea>
+
+        <div id="discussionSavedMessage" class="discussion-saved-box hidden" role="status">
+          <p class="discussion-saved-title">Дякую! Обговорімо це з групою</p>
+          <p id="discussionSavedSubtext" style="font-size: 0.92rem; color: var(--color-muted);">
+            Твою нотатку збережено. Можеш поділитися нею вголос під час дискусії.
+          </p>
+        </div>
+
+        <div class="quiz-nav-footer" style="border-top: none; padding-top: 0;">
+          <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
+            <button type="submit" id="submitDiscussionBtn" class="btn btn-primary">
+              <span>Надіслати відповідь</span>
+            </button>
+            <button type="button" id="skipDiscussionBtn" class="btn btn-outline">
+              <span>Пропустити</span>
+            </button>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+            <button type="button" id="openApplyFromDiscussionBtn" class="btn btn-secondary btn-sm">
+              <span>Запис на практику</span>
+            </button>
+            <button type="button" id="backToResultBtn" class="btn btn-outline btn-sm">
+              <span>До результату</span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- ЕКРАН 5: Форма запису на практику або роботу в SJ Profil -->
+    <section id="screenApply" class="card hidden fade-slide-in" aria-labelledby="applyTitle">
+      <div class="hero-tag">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+          <circle cx="8.5" cy="7" r="4"></circle>
+          <polyline points="17 11 19 13 23 9"></polyline>
+        </svg>
+        <span>Кар’єрний старт у SJ Profil Ukraine</span>
+      </div>
+
+      <h2 id="applyTitle" class="question-title">Запис на практику або роботу</h2>
+      <p class="question-scenario" style="color: var(--color-muted);">
+        Хочеш спробувати себе на реальному виробництві або в команді SJ Profil? Залиш свої контакти, і ми зв’яжемося з тобою.
+      </p>
+
+      <form id="applyForm" novalidate>
+        <div class="apply-grid">
+          <div class="form-group">
+            <span class="form-label">Що тебе цікавить?</span>
+            <div class="format-pills" role="radiogroup" aria-label="Формат участі">
+              <button type="button" class="format-pill-btn active" data-format="Практика" aria-pressed="true">
+                Виробнича практика
+              </button>
+              <button type="button" class="format-pill-btn" data-format="Робота" aria-pressed="false">
+                Робота в команді
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="applyFullName" class="form-label">Прізвище, ім’я та по батькові (ПІБ) *</label>
+            <input
+              type="text"
+              id="applyFullName"
+              class="form-input"
+              placeholder="Наприклад: Коваленко Максим Олександрович"
+              autocomplete="name"
+              required
+            />
+            <span id="errorFullName" class="form-error hidden">Будь ласка, вкажи своє ПІБ</span>
+          </div>
+
+          <div class="apply-grid-two">
+            <div class="form-group">
+              <label for="applyPhone" class="form-label">Номер телефону *</label>
+              <input
+                type="tel"
+                id="applyPhone"
+                class="form-input"
+                placeholder="+380 (__) ___-__-__"
+                autocomplete="tel"
+                inputmode="tel"
+                required
+              />
+              <span id="errorPhone" class="form-error hidden">Вкажи коректний номер телефону</span>
+            </div>
+
+            <div class="form-group">
+              <label for="applyAge" class="form-label">Скільки тобі років? *</label>
+              <input
+                type="number"
+                id="applyAge"
+                class="form-input"
+                placeholder="Наприклад: 18"
+                min="15"
+                max="70"
+                inputmode="numeric"
+                required
+              />
+              <span id="errorAge" class="form-error hidden">Вкажи вік від 15 до 70 років</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="applySuccessBox" class="discussion-saved-box hidden" role="status">
+          <p class="discussion-saved-title">Заявку успішно збережено!</p>
+          <p id="applySuccessSubtext" style="font-size: 0.92rem; color: var(--color-text);">
+            Дякуємо за інтерес до SJ Profil! Твої дані збережено локально в цьому браузері.
+          </p>
+        </div>
+
+        <div class="quiz-nav-footer">
+          <button type="submit" id="submitApplyBtn" class="btn btn-primary">
+            <span>Записатися</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </button>
+
+          <button type="button" id="returnFromApplyBtn" class="btn btn-outline">
+            <span>Повернутися назад</span>
+          </button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Модальне вікно QR-коду для швидкого відкриття на телефоні -->
+  <div id="qrModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+    <div class="modal-box" style="text-align: center;">
+      <h3 id="qrModalTitle" class="modal-title">Відкрий квіз на смартфоні</h3>
+      <p class="modal-text" style="margin-bottom: 1rem;">
+        Наведи камеру телефона на QR-код, щоб пройти квіз або записатися на практику зі свого пристрою:
+      </p>
+      <div class="qr-wrapper" id="qrCodeContainer" aria-label="QR-код сторінки"></div>
+      <div class="qr-url-box" id="qrUrlText"></div>
+      <div class="modal-actions" style="justify-content: center;">
+        <button type="button" id="copyUrlBtn" class="btn btn-secondary btn-sm">Скопіювати посилання</button>
+        <button type="button" id="closeQrModalBtn" class="btn btn-outline btn-sm">Закрити</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Власне діалогове вікно підтвердження скидання (без використання confirm()) -->
+  <div id="resetModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal-box">
+      <h3 id="resetModalTitle" class="modal-title">Почати спочатку?</h3>
+      <p class="modal-text">
+        Усі вибрані відповіді, поточні бали та нотатка обговорення будуть очищені, і ти повернешся на початковий екран.
+      </p>
+      <div class="modal-actions">
+        <button type="button" id="cancelResetBtn" class="btn btn-outline btn-sm">Скасувати</button>
+        <button type="button" id="confirmResetBtn" class="btn btn-primary btn-sm">Так, почати спочатку</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ========================================================================
+         1. Дані квізу: рівно 10 запитань із точними варіантами, балами та поясненнями
+         ======================================================================== */
+      const QUIZ_QUESTIONS = [
+        {
+          id: 1,
+          category: 'Уточнення завдання',
+          title: 'Запитання 1. Завдання зрозуміле… майже',
+          scenario: 'Ти почув завдання від керівника, але один момент залишився незрозумілим. Що робиш?',
+          options: [
+            { letter: 'А', text: 'Починаю з того, що зрозумів. Із рештою розберуся в процесі.', points: 0 },
+            { letter: 'Б', text: 'Уточнюю цей момент і своїми словами повторюю, як зрозумів завдання.', points: 2 },
+            { letter: 'В', text: 'Прошу колегу пояснити, як він зазвичай виконує таке завдання.', points: 1 }
+          ],
+          explanation: 'Уточнення допомагає правильно зрозуміти конкретне завдання.'
+        },
+        {
+          id: 2,
+          category: 'Ідеї та покращення',
+          title: 'Запитання 2. У тебе є ідея',
+          scenario: 'Ти помітив, що команда часто шукає потрібні інструкції в різних місцях. Як запропонуєш покращення?',
+          options: [
+            { letter: 'А', text: 'Кажу керівнику, що шукати інформацію незручно.', points: 1 },
+            { letter: 'Б', text: 'Збираю посилання для себе, щоб хоча б мені було простіше.', points: 0 },
+            { letter: 'В', text: 'Пропоную спільний перелік інструкцій і показую приклад, як його можна організувати.', points: 2 }
+          ],
+          explanation: 'Конкретну пропозицію легше обговорити та перевірити.'
+        },
+        {
+          id: 3,
+          category: 'Відповідальність і точність',
+          title: 'Запитання 3. Помітив власну помилку',
+          scenario: 'Ти вніс неправильну кількість виробів у запис, яким користуватиметься наступна зміна. Що далі?',
+          options: [
+            { letter: 'А', text: 'Повідомляю відповідального колегу, уточнюю правильні дані та погоджую виправлення.', points: 2 },
+            { letter: 'Б', text: 'Виправляю запис самостійно, нікого не повідомляючи.', points: 1 },
+            { letter: 'В', text: 'Залишаю як є, під час наступної перевірки розберуться.', points: 0 }
+          ],
+          explanation: 'Про виправлення мають знати ті, хто користується даними.'
+        },
+        {
+          id: 4,
+          category: 'Командна взаємодія',
+          title: 'Запитання 4. Ти вже закінчив, а колега — ще ні',
+          scenario: 'Твоє завдання виконане. Бачиш, що колега не встигає завершити свою частину спільної роботи.',
+          options: [
+            { letter: 'А', text: 'Використовую час, щоб ще раз перевірити власний результат.', points: 1 },
+            { letter: 'Б', text: 'Уточнюю, яка допомога потрібна, і погоджую, що можу взяти на себе.', points: 2 },
+            { letter: 'В', text: 'Чекаю наступного завдання. Колега сам попросить, якщо буде потрібно.', points: 0 }
+          ],
+          explanation: 'Допомога починається з узгодження потреб і можливостей.'
+        },
+        {
+          id: 5,
+          category: 'Управління строками',
+          title: 'Запитання 5. До завершення залишилося пів години',
+          scenario: 'Розумієш, що не встигнеш виконати завдання в погоджений строк.',
+          options: [
+            { letter: 'А', text: 'Чекаю до останнього, можливо, все-таки встигну.', points: 0 },
+            { letter: 'Б', text: 'Одразу попереджаю, що запізнюся.', points: 1 },
+            { letter: 'В', text: 'Завчасно повідомляю, що вже зроблено й що залишилося, та обговорюю пріоритети або допомогу.', points: 2 }
+          ],
+          explanation: 'Завчасна інформація дає команді час змінити план.'
+        },
+        {
+          id: 6,
+          category: 'Зворотний зв’язок',
+          title: 'Запитання 6. Отримав зауваження',
+          scenario: 'Керівник каже, що результат потрібно доопрацювати. Тобі здавалося, що все добре.',
+          options: [
+            { letter: 'А', text: 'Прошу показати конкретний приклад і уточнюю, яким має бути результат.', points: 2 },
+            { letter: 'Б', text: 'Одразу пояснюю, чому зробив саме так, ще до уточнення зауваження.', points: 0 },
+            { letter: 'В', text: 'Дякую за коментар і намагаюся самостійно здогадатися, що потрібно змінити.', points: 1 }
+          ],
+          explanation: 'Конкрений приклад допомагає зрозуміти очікування.'
+        },
+        {
+          id: 7,
+          category: 'Пріоритети в роботі',
+          title: 'Запитання 7. Два термінові завдання',
+          scenario: 'Двоє колег майже одночасно просять тебе про допомогу. Обидва кажуть, що це терміново.',
+          options: [
+            { letter: 'А', text: 'Беруся за те, з чим звернулися першим.', points: 1 },
+            { letter: 'Б', text: 'Уточнюю строки й обсяг обох завдань та погоджую пріоритет із керівником.', points: 2 },
+            { letter: 'В', text: 'Обіцяю обом швидко допомогти, а потім вирішую, з чого почати.', points: 0 }
+          ],
+          explanation: 'Пріоритети потрібно узгоджувати.'
+        },
+        {
+          id: 8,
+          category: 'Підтримка колег',
+          title: 'Запитання 8. Тепер ти допомагаєш новачку',
+          scenario: 'Новий колега запитує, де знайти потрібний документ. Ти пам’ятаєш папку, але не впевнений, яка версія актуальна.',
+          options: [
+            { letter: 'А', text: 'Надсилаю файл, яким користувався раніше.', points: 0 },
+            { letter: 'Б', text: 'Раджу звернутися до відповідальної людини.', points: 1 },
+            { letter: 'В', text: 'Допомагаю знайти відповідальну людину й уточнити актуальну версію документа.', points: 2 }
+          ],
+          explanation: 'Важливо допомогти знайти перевірену інформацію.'
+        },
+        {
+          id: 9,
+          category: 'Передача зміни',
+          title: 'Запитання 9. Передаєш роботу наступній зміні',
+          scenario: 'Частину завдання виконано, частина ще залишилася. Як передаси інформацію?',
+          options: [
+            { letter: 'А', text: 'Повідомлю, що готово, що залишилося та які питання потребують уточнення.', points: 2 },
+            { letter: 'Б', text: 'Скажу, що робота ще триває, і покажу, де лежать матеріали.', points: 1 },
+            { letter: 'В', text: 'Залишу все на робочому місці, за результатом буде зрозуміло.', points: 0 }
+          ],
+          explanation: 'Зрозуміла передача роботи допомагає наступній зміні.'
+        },
+        {
+          id: 10,
+          category: 'Професійний розвиток',
+          title: 'Запитання 10. Хочеться навчитися більшого',
+          scenario: 'Ти вже впевнено виконуєш знайомі завдання й хочеш розвиватися.',
+          options: [
+            { letter: 'А', text: 'Чекаю, поки керівник сам запропонує наступний крок.', points: 0 },
+            { letter: 'Б', text: 'Кажу, що готовий спробувати щось нове.', points: 1 },
+            { letter: 'В', text: 'Обговорюю, яку навичку варто опанувати наступною та як можна її відпрацювати з підтримкою.', points: 2 }
+          ],
+          explanation: 'Розвиток можна почати з конкретної навички.'
+        }
+      ];
+
+      /* ========================================================================
+         2. Таблиця ігрових звань (точні межі: 0–7, 8–11, 12–15, 16–18, 19–20)
+            З унікальними стікерами у стилі стікерпаку SJ Profil Ukraine
+         ======================================================================== */
+      function getRankByScore(score) {
+        if (score <= 7) {
+          return {
+            title: 'Перспективний новачок',
+            description: 'Твій старт попереду. Запитуй, пробуй та набирайся досвіду!',
+            stickerSvg: `
+              <div class="sticker-badge sticker-pop" style="--sticker-rot: -3deg;">
+                <svg width="230" height="132" viewBox="0 0 230 132" fill="none">
+                  <rect x="2" y="2" width="226" height="128" rx="24" fill="#182528"/>
+                  <rect x="10" y="10" width="210" height="112" rx="18" stroke="#26D0CE" stroke-width="2.5" stroke-dasharray="6 4"/>
+                  <path d="M36 92L36 36L92 92H36Z" fill="#169B99" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
+                  <line x1="46" y1="82" x2="72" y2="82" stroke="#FFFFFF" stroke-width="2"/>
+                  <circle cx="48" cy="70" r="3" fill="#FFB800"/>
+                  <rect x="166" y="20" width="44" height="22" rx="7" fill="#FF2E4C"/>
+                  <text x="188" y="35" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="800" font-size="11">SJ PROFIL</text>
+                  <text x="150" y="64" text-anchor="middle" fill="#FFB800" font-family="Inter, sans-serif" font-weight="800" font-size="14">ЧИТАЮ</text>
+                  <text x="150" y="83" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="800" font-size="14">КРЕСЛЕННЯ</text>
+                  <text x="150" y="102" text-anchor="middle" fill="#26D0CE" font-family="Inter, sans-serif" font-weight="700" font-size="11">СТАРТ УСПІШНИЙ!</text>
+                </svg>
+              </div>
+            `
+          };
+        }
+        if (score <= 11) {
+          return {
+            title: 'Надійний колега',
+            description: 'Ти вже знаходиш рішення, на які може спиратися команда',
+            stickerSvg: `
+              <div class="sticker-badge sticker-pop" style="--sticker-rot: 2.5deg;">
+                <svg width="230" height="132" viewBox="0 0 230 132" fill="none">
+                  <rect x="2" y="2" width="226" height="128" rx="24" fill="#148280"/>
+                  <rect x="10" y="10" width="210" height="112" rx="18" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.35"/>
+                  <rect x="28" y="30" width="52" height="72" rx="10" fill="#182528" stroke="#FFFFFF" stroke-width="2.5"/>
+                  <rect x="36" y="39" width="36" height="14" rx="4" fill="#FFB800"/>
+                  <circle cx="42" cy="66" r="3.5" fill="#FFFFFF"/>
+                  <circle cx="54" cy="66" r="3.5" fill="#FFFFFF"/>
+                  <circle cx="66" cy="66" r="3.5" fill="#FFFFFF"/>
+                  <circle cx="42" cy="80" r="3.5" fill="#FFFFFF"/>
+                  <circle cx="54" cy="80" r="3.5" fill="#FFFFFF"/>
+                  <rect x="62" y="76" width="8" height="16" rx="3" fill="#FF2E4C"/>
+                  <rect x="166" y="20" width="44" height="22" rx="7" fill="#182528"/>
+                  <text x="188" y="35" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="800" font-size="11">SJ PROFIL</text>
+                  <text x="150" y="64" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="800" font-size="15">ЗАРАЗ</text>
+                  <text x="150" y="84" text-anchor="middle" fill="#FDE68A" font-family="Inter, sans-serif" font-weight="800" font-size="15">ПОРАХУЮ!</text>
+                  <text x="150" y="103" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="700" font-size="11">ТОЧНІСТЬ НА 100%</text>
+                </svg>
+              </div>
+            `
+          };
+        }
+        if (score <= 15) {
+          return {
+            title: 'Командний гравець',
+            description: 'Ти враховуєш, як твої дії впливають на роботу інших',
+            stickerSvg: `
+              <div class="sticker-badge sticker-pop" style="--sticker-rot: -2.5deg;">
+                <svg width="230" height="132" viewBox="0 0 230 132" fill="none">
+                  <rect x="2" y="2" width="226" height="128" rx="24" fill="#182528"/>
+                  <path d="M18 112L52 20H78L44 112H18Z" fill="#FF2E4C" opacity="0.9"/>
+                  <circle cx="56" cy="56" r="14" fill="#FFB800" stroke="#FFFFFF" stroke-width="2.5"/>
+                  <circle cx="82" cy="64" r="12" fill="#26D0CE" stroke="#FFFFFF" stroke-width="2.5"/>
+                  <path d="M38 92C38 81 46 74 56 74C66 74 74 81 74 92" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+                  <rect x="166" y="20" width="44" height="22" rx="7" fill="#FF2E4C"/>
+                  <text x="188" y="35" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="800" font-size="11">SJ PROFIL</text>
+                  <text x="154" y="64" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="800" font-size="15">ЗАВТРА</text>
+                  <text x="154" y="84" text-anchor="middle" fill="#FFB800" font-family="Inter, sans-serif" font-weight="800" font-size="14">БУДЕ ГОТОВО!</text>
+                  <text x="154" y="103" text-anchor="middle" fill="#CBD5E1" font-family="Inter, sans-serif" font-weight="700" font-size="11">ПРАЦЮЄМО РАЗОМ</text>
+                </svg>
+              </div>
+            `
+          };
+        }
+        if (score <= 18) {
+          return {
+            title: 'Ініціатор змін',
+            description: 'Ти помічаєш можливості й пропонуєш конкретні покращення',
+            stickerSvg: `
+              <div class="sticker-badge sticker-pop" style="--sticker-rot: 3deg;">
+                <svg width="230" height="132" viewBox="0 0 230 132" fill="none">
+                  <rect x="2" y="2" width="226" height="128" rx="24" fill="#A71B29"/>
+                  <rect x="10" y="10" width="210" height="112" rx="18" stroke="#FFB800" stroke-width="2.5"/>
+                  <circle cx="58" cy="58" r="22" fill="#FFB800"/>
+                  <path d="M58 43V47M44 58H48M68 58H72M48 48L51 51M68 48L65 51" stroke="#182528" stroke-width="2.5" stroke-linecap="round"/>
+                  <rect x="51" y="75" width="14" height="10" rx="3" fill="#182528"/>
+                  <rect x="166" y="20" width="44" height="22" rx="7" fill="#182528"/>
+                  <text x="188" y="35" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="800" font-size="11">SJ PROFIL</text>
+                  <text x="152" y="64" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="800" font-size="15">ЗАЯВКА</text>
+                  <text x="152" y="84" text-anchor="middle" fill="#FDE68A" font-family="Inter, sans-serif" font-weight="800" font-size="14">НА КОНТРОЛІ!</text>
+                  <text x="152" y="103" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="700" font-size="11">РУХАЄМО ПРОЦЕС</text>
+                </svg>
+              </div>
+            `
+          };
+        }
+        return {
+          title: 'Майбутній майстер цеху',
+          description: 'Ти добре бачиш спільну роботу та вмієш узгоджувати наступні кроки',
+          stickerSvg: `
+            <div class="sticker-badge sticker-pop" style="--sticker-rot: -2deg;">
+              <svg width="242" height="138" viewBox="0 0 242 138" fill="none">
+                <rect x="2" y="2" width="238" height="134" rx="26" fill="#182528"/>
+                <rect x="9" y="9" width="224" height="120" rx="20" fill="url(#masterGrad)" stroke="#FFB800" stroke-width="3"/>
+                <defs>
+                  <linearGradient id="masterGrad" x1="9" y1="9" x2="233" y2="129" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#22353A"/>
+                    <stop offset="1" stop-color="#111A1C"/>
+                  </linearGradient>
+                </defs>
+                <path d="M32 76C32 54 48 40 66 40C84 40 100 54 100 76H32Z" fill="#FFB800" stroke="#FFFFFF" stroke-width="2.5"/>
+                <rect x="26" y="74" width="80" height="8" rx="4" fill="#FFFFFF"/>
+                <rect x="61" y="36" width="10" height="24" rx="3" fill="#FF2E4C"/>
+                <polygon points="46,96 48,101 53,101 49,104 50,109 46,106 42,109 43,104 39,101 44,101" fill="#FFB800"/>
+                <polygon points="66,96 68,101 73,101 69,104 70,109 66,106 62,109 63,104 59,101 64,101" fill="#FFB800"/>
+                <polygon points="86,96 88,101 93,101 89,104 90,109 86,106 82,109 83,104 79,101 84,101" fill="#FFB800"/>
+                <rect x="174" y="18" width="48" height="22" rx="7" fill="#FF2E4C"/>
+                <text x="198" y="33" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="800" font-size="11">SJ PROFIL</text>
+                <text x="164" y="67" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="800" font-size="17">МАЙСТЕР</text>
+                <text x="164" y="89" text-anchor="middle" fill="#FFB800" font-family="Inter, sans-serif" font-weight="800" font-size="18">ЦЕХУ</text>
+                <text x="164" y="109" text-anchor="middle" fill="#26D0CE" font-family="Inter, sans-serif" font-weight="700" font-size="11">РІВЕНЬ: ПРОФІ</text>
+              </svg>
+            </div>
+          `
+        };
+      }
+
+      /* ========================================================================
+         3. Компактний автономний генератор QR-коду (SVG) для мобільного доступу
+         ======================================================================== */
+      function generateQrSvg(text) {
+        // Стандартний QR-кодер Версії 2–4 (Byte mode, ECC Level L) без зовнішніх бібліотек
+        const bytes = Array.from(new TextEncoder().encode(text));
+        const version = bytes.length <= 32 ? 2 : bytes.length <= 53 ? 3 : 4;
+        const size = version * 4 + 17;
+        const totalCodewords = version === 2 ? 44 : version === 3 ? 70 : 100;
+        const ecCount = version === 2 ? 10 : version === 3 ? 15 : 20;
+        const dataCapacity = totalCodewords - ecCount;
+
+        const trimmedBytes = bytes.slice(0, dataCapacity - 2);
+        const bits = [];
+        const pushBits = (val, len) => {
+          for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+        };
+
+        pushBits(4, 4); // Byte mode
+        pushBits(trimmedBytes.length, 8);
+        trimmedBytes.forEach(b => pushBits(b, 8));
+        pushBits(0, Math.min(4, dataCapacity * 8 - bits.length));
+        while (bits.length % 8 !== 0) bits.push(0);
+
+        const codewords = [];
+        for (let i = 0; i < bits.length; i += 8) {
+          let byte = 0;
+          for (let j = 0; j < 8; j++) byte = (byte << 1) | bits[i + j];
+          codewords.push(byte);
+        }
+        let padToggle = 0;
+        while (codewords.length < dataCapacity) {
+          codewords.push(padToggle === 0 ? 0xec : 0x11);
+          padToggle ^= 1;
+        }
+
+        // Reed-Solomon GF(256)
+        const exp = new Uint8Array(512);
+        const log = new Uint8Array(256);
+        let x = 1;
+        for (let i = 0; i < 255; i++) {
+          exp[i] = x;
+          log[x] = i;
+          x = (x << 1) ^ (x & 0x80 ? 0x11d : 0);
+        }
+        for (let i = 255; i < 512; i++) exp[i] = exp[i - 255];
+        const gfMul = (a, b) => (a === 0 || b === 0 ? 0 : exp[log[a] + log[b]]);
+
+        let gen = [1];
+        for (let i = 0; i < ecCount; i++) {
+          const nextGen = new Array(gen.length + 1).fill(0);
+          for (let j = 0; j < gen.length; j++) {
+            nextGen[j] ^= gen[j];
+            nextGen[j + 1] ^= gfMul(gen[j], exp[i]);
+          }
+          gen = nextGen;
+        }
+
+        const ec = new Array(ecCount).fill(0);
+        for (let i = 0; i < codewords.length; i++) {
+          const factor = codewords[i] ^ ec[0];
+          ec.shift();
+          ec.push(0);
+          for (let j = 0; j < ecCount; j++) {
+            ec[j] ^= gfMul(gen[j + 1], factor);
+          }
+        }
+        const allCodewords = codewords.concat(ec);
+
+        // Матриця QR
+        const modules = Array.from({ length: size }, () => new Array(size).fill(null));
+        const isFunction = Array.from({ length: size }, () => new Array(size).fill(false));
+
+        const setFunc = (r, c, val) => {
+          if (r >= 0 && r < size && c >= 0 && c < size) {
+            modules[r][c] = val;
+            isFunction[r][c] = true;
+          }
+        };
+
+        const drawFinder = (r, c) => {
+          for (let dr = -1; dr <= 7; dr++) {
+            for (let dc = -1; dc <= 7; dc++) {
+              const inOuter = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+              const inInner = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+              const onBorder = dr === 0 || dr === 6 || dc === 0 || dc === 6;
+              setFunc(r + dr, c + dc, inOuter && (onBorder || inInner));
+            }
+          }
+        };
+
+        drawFinder(0, 0);
+        drawFinder(0, size - 7);
+        drawFinder(size - 7, 0);
+
+        // Alignment pattern
+        const alignPos = size - 7;
+        for (let dr = -2; dr <= 2; dr++) {
+          for (let dc = -2; dc <= 2; dc++) {
+            const onBorder = Math.abs(dr) === 2 || Math.abs(dc) === 2;
+            setFunc(alignPos + dr, alignPos + dc, onBorder || (dr === 0 && dc === 0));
+          }
+        }
+
+        for (let i = 8; i < size - 8; i++) {
+          setFunc(6, i, i % 2 === 0);
+          setFunc(i, 6, i % 2 === 0);
+        }
+        setFunc(size - 8, 8, true);
+
+        // Резервуємо зони формату
+        for (let i = 0; i < 9; i++) {
+          if (i !== 6) {
+            isFunction[8][i] = true;
+            isFunction[i][8] = true;
+          }
+        }
+        for (let i = 0; i < 8; i++) {
+          isFunction[8][size - 1 - i] = true;
+          isFunction[size - 1 - i][8] = true;
+        }
+
+        // Заповнення даними з маскою 0 ((r + c) % 2 === 0)
+        const allBits = [];
+        allCodewords.forEach(cw => {
+          for (let b = 7; b >= 0; b--) allBits.push((cw >> b) & 1);
+        });
+
+        let bitIdx = 0;
+        let upward = true;
+        for (let right = size - 1; right >= 1; right -= 2) {
+          if (right === 6) right = 5;
+          for (let vert = 0; vert < size; vert++) {
+            const r = upward ? size - 1 - vert : vert;
+            for (let j = 0; j < 2; j++) {
+              const c = right - j;
+              if (!isFunction[r][c]) {
+                const rawBit = bitIdx < allBits.length ? allBits[bitIdx++] : 0;
+                const masked = rawBit ^ ((r + c) % 2 === 0 ? 1 : 0);
+                modules[r][c] = masked === 1;
+              }
+            }
+          }
+          upward = !upward;
+        }
+
+        // Format info для ECC L (01) + Mask 0 (000) -> 0x77C4
+        const fmt = 0x77c4;
+        for (let i = 0; i <= 5; i++) modules[8][i] = Boolean((fmt >> (14 - i)) & 1);
+        modules[8][7] = Boolean((fmt >> 8) & 1);
+        modules[8][8] = Boolean((fmt >> 7) & 1);
+        modules[7][8] = Boolean((fmt >> 6) & 1);
+        for (let i = 0; i <= 5; i++) modules[5 - i][8] = Boolean((fmt >> (5 - i)) & 1);
+        for (let i = 0; i <= 7; i++) modules[size - 1 - i][8] = Boolean((fmt >> (14 - i)) & 1);
+        for (let i = 0; i <= 7; i++) modules[8][size - 8 + i] = Boolean((fmt >> (7 - i)) & 1);
+
+        let rects = '';
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            if (modules[r][c]) {
+              rects += `<rect x="${c + 2}" y="${r + 2}" width="1" height="1" fill="#0D1517"/>`;
+            }
+          }
+        }
+        const vb = size + 4;
+        return `<svg width="210" height="210" viewBox="0 0 ${vb} ${vb}" shape-rendering="crispEdges">${rects}</svg>`;
+      }
+
+      /* ========================================================================
+         4. Локальний стан додатку та збереження в localStorage
+         ======================================================================== */
+      const STORAGE_KEY = 'sj_profil_student_quiz_v3';
+
+      // ВСТАВ СЮДИ СВОЄ ПОСИЛАННЯ НА ВЕБДОДАТОК GOOGLE APPS SCRIPT (https://script.google.com/macros/s/.../exec)
+      const GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyRaR_HbncesB02BkfFopv2HbDyxfFZxOdiZtp0C1ohISSHSDGlhA64iIWS4c1S6I9Y4A/exec';
+
+      const defaultState = () => ({
+        screen: 'start',              // 'start' | 'quiz' | 'result' | 'discussion' | 'apply'
+        previousScreenBeforeApply: 'start',
+        currentQuestionIndex: 0,
+        answers: Array(QUIZ_QUESTIONS.length).fill(null),
+        discussionNote: '',
+        discussionSubmitted: false,
+        projectorMode: false,
+        applyFormat: 'Практика'
+      });
+
+      let state = loadState();
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          const base = defaultState();
+
+          if (Array.isArray(parsed.answers) && parsed.answers.length === QUIZ_QUESTIONS.length) {
+            base.answers = parsed.answers.map(val =>
+              val === 0 || val === 1 || val === 2 ? val : null
+            );
+          }
+
+          const validScreens = ['start', 'quiz', 'result', 'discussion', 'apply'];
+          if (validScreens.includes(parsed.screen)) {
+            base.screen = parsed.screen;
+          }
+          if (validScreens.includes(parsed.previousScreenBeforeApply)) {
+            base.previousScreenBeforeApply = parsed.previousScreenBeforeApply;
+          }
+
+          if (
+            typeof parsed.currentQuestionIndex === 'number' &&
+            parsed.currentQuestionIndex >= 0 &&
+            parsed.currentQuestionIndex < QUIZ_QUESTIONS.length
+          ) {
+            base.currentQuestionIndex = parsed.currentQuestionIndex;
+          }
+
+          if (typeof parsed.discussionNote === 'string') {
+            base.discussionNote = parsed.discussionNote.slice(0, 500);
+          }
+          base.discussionSubmitted = Boolean(parsed.discussionSubmitted);
+          base.projectorMode = Boolean(parsed.projectorMode);
+
+          if (parsed.applyFormat === 'Практика' || parsed.applyFormat === 'Робота') {
+            base.applyFormat = parsed.applyFormat;
+          }
+
+          return base;
+        } catch (err) {
+          return defaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Ігноруємо помилку квоти або приватного режиму браузера
+        }
+      }
+
+      /* ========================================================================
+         Відправка даних у твою Google Таблицю (Google Apps Script Webhook)
+         ======================================================================== */
+      async function sendToGoogleSheet(payload) {
+        const webhookUrl = GOOGLE_SHEET_WEBHOOK_URL.trim();
+        if (!webhookUrl) return { sent: false, reason: 'no_url' };
+
+        try {
+          await fetch(webhookUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          return { sent: true };
+        } catch (err) {
+          return { sent: false, reason: 'network_error' };
+        }
+      }
+
+      /* ========================================================================
+         5. Підрахунок суми балів
+         ======================================================================== */
+      function calculateTotalScore() {
+        let sum = 0;
+        for (let i = 0; i < QUIZ_QUESTIONS.length; i++) {
+          const selectedOptionIndex = state.answers[i];
+          if (selectedOptionIndex !== null && QUIZ_QUESTIONS[i].options[selectedOptionIndex]) {
+            sum += QUIZ_QUESTIONS[i].options[selectedOptionIndex].points;
+          }
+        }
+        return sum;
+      }
+
+      /* ========================================================================
+         6. Посилання на DOM-елементи
+         ======================================================================== */
+      const screens = {
+        start: document.getElementById('screenStart'),
+        quiz: document.getElementById('screenQuiz'),
+        result: document.getElementById('screenResult'),
+        discussion: document.getElementById('screenDiscussion'),
+        apply: document.getElementById('screenApply')
+      };
+
+      const openQrModalBtn = document.getElementById('openQrModalBtn');
+      const projectorToggleBtn = document.getElementById('projectorToggleBtn');
+      const restartTopBtn = document.getElementById('restartTopBtn');
+      const startQuizBtn = document.getElementById('startQuizBtn');
+      const openApplyFromStartBtn = document.getElementById('openApplyFromStartBtn');
+
+      // Елементи екрану запитань
+      const questionCounter = document.getElementById('questionCounter');
+      const answeredCountBadge = document.getElementById('answeredCountBadge');
+      const quizProgressBar = document.getElementById('quizProgressBar');
+      const quizProgressFill = document.getElementById('quizProgressFill');
+      const questionCardBody = document.getElementById('questionCardBody');
+      const questionCategory = document.getElementById('questionCategory');
+      const questionTitle = document.getElementById('questionTitle');
+      const questionScenario = document.getElementById('questionScenario');
+      const optionsContainer = document.getElementById('optionsContainer');
+      const feedbackPanel = document.getElementById('feedbackPanel');
+      const autoAdvanceHint = document.getElementById('autoAdvanceHint');
+      const feedbackText = document.getElementById('feedbackText');
+      const prevQuestionBtn = document.getElementById('prevQuestionBtn');
+      const nextQuestionBtn = document.getElementById('nextQuestionBtn');
+      const nextBtnLabel = document.getElementById('nextBtnLabel');
+
+      let autoAdvanceTimer = null;
+
+      // Елементи екрану результатів
+      const resultIconContainer = document.getElementById('resultIconContainer');
+      const resultRankTitle = document.getElementById('resultRankTitle');
+      const resultScoreText = document.getElementById('resultScoreText');
+      const resultRankDesc = document.getElementById('resultRankDesc');
+      const resultProgressFill = document.getElementById('resultProgressFill');
+      const openApplyFromResultBtn = document.getElementById('openApplyFromResultBtn');
+      const toDiscussionBtn = document.getElementById('toDiscussionBtn');
+      const retryFromResultBtn = document.getElementById('retryFromResultBtn');
+
+      // Елементи екрану «До розмови»
+      const discussionForm = document.getElementById('discussionForm');
+      const discussionInput = document.getElementById('discussionInput');
+      const discussionSavedMessage = document.getElementById('discussionSavedMessage');
+      const discussionSavedSubtext = document.getElementById('discussionSavedSubtext');
+      const skipDiscussionBtn = document.getElementById('skipDiscussionBtn');
+      const backToResultBtn = document.getElementById('backToResultBtn');
+      const openApplyFromDiscussionBtn = document.getElementById('openApplyFromDiscussionBtn');
+
+      // Елементи форми запису на практику / роботу
+      const applyForm = document.getElementById('applyForm');
+      const submitApplyBtn = document.getElementById('submitApplyBtn');
+      const formatPillBtns = document.querySelectorAll('.format-pill-btn');
+      const applyFullName = document.getElementById('applyFullName');
+      const applyPhone = document.getElementById('applyPhone');
+      const applyAge = document.getElementById('applyAge');
+      const errorFullName = document.getElementById('errorFullName');
+      const errorPhone = document.getElementById('errorPhone');
+      const errorAge = document.getElementById('errorAge');
+      const applySuccessBox = document.getElementById('applySuccessBox');
+      const applySuccessSubtext = document.getElementById('applySuccessSubtext');
+      const returnFromApplyBtn = document.getElementById('returnFromApplyBtn');
+
+      // Модальні вікна
+      const qrModal = document.getElementById('qrModal');
+      const qrCodeContainer = document.getElementById('qrCodeContainer');
+      const qrUrlText = document.getElementById('qrUrlText');
+      const copyUrlBtn = document.getElementById('copyUrlBtn');
+      const closeQrModalBtn = document.getElementById('closeQrModalBtn');
+
+      const resetModal = document.getElementById('resetModal');
+      const cancelResetBtn = document.getElementById('cancelResetBtn');
+      const confirmResetBtn = document.getElementById('confirmResetBtn');
+
+      /* ========================================================================
+         7. Функції відображення та оновлення інтерфейсу
+         ======================================================================== */
+      function applyProjectorMode() {
+        document.body.classList.toggle('projector-mode', state.projectorMode);
+        projectorToggleBtn.classList.toggle('btn-projector-active', state.projectorMode);
+        projectorToggleBtn.setAttribute('aria-pressed', String(state.projectorMode));
+      }
+
+      function showScreen(screenName) {
+        clearAutoAdvanceTimer();
+        state.screen = screenName;
+        saveState();
+
+        Object.keys(screens).forEach(key => {
+          screens[key].classList.toggle('hidden', key !== screenName);
+        });
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        if (screenName === 'quiz') {
+          renderQuizQuestion(true);
+        } else if (screenName === 'result') {
+          renderResultScreen();
+        } else if (screenName === 'discussion') {
+          renderDiscussionScreen();
+        } else if (screenName === 'apply') {
+          renderApplyScreen();
+        }
+      }
+
+      function clearAutoAdvanceTimer() {
+        if (autoAdvanceTimer) {
+          clearTimeout(autoAdvanceTimer);
+          autoAdvanceTimer = null;
+        }
+      }
+
+      function renderQuizQuestion(animateCard, isTransitioning) {
+        const idx = state.currentQuestionIndex;
+        const q = QUIZ_QUESTIONS[idx];
+        const chosenIdx = state.answers[idx];
+        const answeredTotal = state.answers.filter(a => a !== null).length;
+
+        questionCounter.textContent = `Запитання ${idx + 1} із ${QUIZ_QUESTIONS.length}`;
+        answeredCountBadge.textContent = `Відповідей: ${answeredTotal} із ${QUIZ_QUESTIONS.length}`;
+
+        const progressPercent = ((idx + 1) / QUIZ_QUESTIONS.length) * 100;
+        quizProgressFill.style.width = `${progressPercent}%`;
+        quizProgressBar.setAttribute('aria-valuenow', String(idx + 1));
+
+        if (animateCard) {
+          questionCardBody.classList.remove('fade-slide-in');
+          void questionCardBody.offsetWidth;
+          questionCardBody.classList.add('fade-slide-in');
+        }
+
+        questionCategory.innerHTML = `<span>${q.category}</span>`;
+        questionTitle.textContent = q.title;
+        questionScenario.textContent = q.scenario;
+
+        optionsContainer.innerHTML = '';
+        q.options.forEach((opt, optionIndex) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-btn' + (chosenIdx === optionIndex ? ' selected' : '');
+          btn.setAttribute('role', 'radio');
+          btn.setAttribute('aria-checked', String(chosenIdx === optionIndex));
+          btn.dataset.optionIndex = String(optionIndex);
+          if (isTransitioning) {
+            btn.disabled = true;
+          }
+
+          btn.innerHTML = `
+            <span class="option-letter" aria-hidden="true">${opt.letter}</span>
+            <span class="option-text">${opt.text}</span>
+          `;
+
+          btn.addEventListener('click', () => handleSelectOption(optionIndex));
+          optionsContainer.appendChild(btn);
+        });
+
+        if (chosenIdx !== null) {
+          feedbackText.textContent = q.explanation;
+          autoAdvanceHint.textContent = isTransitioning
+            ? (idx === QUIZ_QUESTIONS.length - 1 ? 'Підраховуємо результат...' : 'Переходимо далі...')
+            : 'Відповідь зафіксовано';
+          feedbackPanel.classList.remove('hidden');
+
+          if (!isTransitioning) {
+            nextQuestionBtn.classList.remove('hidden');
+            nextQuestionBtn.disabled = false;
+            nextBtnLabel.textContent =
+              idx === QUIZ_QUESTIONS.length - 1 ? 'Завершити та дізнатися звання' : 'Наступне запитання';
+          } else {
+            nextQuestionBtn.classList.add('hidden');
+            nextQuestionBtn.disabled = true;
+          }
+        } else {
+          feedbackPanel.classList.add('hidden');
+          nextQuestionBtn.classList.add('hidden');
+          nextQuestionBtn.disabled = true;
+        }
+
+        prevQuestionBtn.classList.toggle('hidden', idx === 0 || Boolean(isTransitioning));
+      }
+
+      function handleSelectOption(optionIndex) {
+        if (autoAdvanceTimer) return;
+        const idx = state.currentQuestionIndex;
+        state.answers[idx] = optionIndex;
+        saveState();
+        renderQuizQuestion(false, true);
+
+        autoAdvanceTimer = setTimeout(() => {
+          autoAdvanceTimer = null;
+          if (idx < QUIZ_QUESTIONS.length - 1) {
+            state.currentQuestionIndex += 1;
+            saveState();
+            renderQuizQuestion(true, false);
+          } else {
+            showScreen('result');
+          }
+        }, 1650);
+      }
+
+      function renderResultScreen() {
+        const totalScore = calculateTotalScore();
+        const rank = getRankByScore(totalScore);
+
+        resultIconContainer.innerHTML = rank.stickerSvg;
+        resultRankTitle.textContent = rank.title;
+        resultScoreText.textContent = `${totalScore} із 20`;
+        resultRankDesc.textContent = rank.description;
+
+        const percent = Math.round((totalScore / 20) * 100);
+        resultProgressFill.style.width = `${percent}%`;
+      }
+
+      function renderDiscussionScreen() {
+        discussionInput.value = state.discussionNote;
+        discussionSavedMessage.classList.toggle('hidden', !state.discussionSubmitted);
+      }
+
+      function renderApplyScreen() {
+        formatPillBtns.forEach(btn => {
+          const isMatch = btn.dataset.format === state.applyFormat;
+          btn.classList.toggle('active', isMatch);
+          btn.setAttribute('aria-pressed', String(isMatch));
+        });
+      }
+
+      function resetAllProgress() {
+        clearAutoAdvanceTimer();
+        const keepProjector = state.projectorMode;
+        state = defaultState();
+        state.projectorMode = keepProjector;
+        saveState();
+        showScreen('start');
+      }
+
+      /* ========================================================================
+         8. Обробники подій
+         ======================================================================== */
+      // QR-код модальне вікно
+      openQrModalBtn.addEventListener('click', () => {
+        const currentUrl = window.location.href.split('#')[0];
+        qrUrlText.textContent = currentUrl;
+        qrCodeContainer.innerHTML = generateQrSvg(currentUrl);
+        qrModal.classList.remove('hidden');
+        closeQrModalBtn.focus();
+      });
+
+      closeQrModalBtn.addEventListener('click', () => {
+        qrModal.classList.add('hidden');
+      });
+
+      qrModal.addEventListener('click', e => {
+        if (e.target === qrModal) qrModal.classList.add('hidden');
+      });
+
+      copyUrlBtn.addEventListener('click', () => {
+        copyTextToClipboard(window.location.href.split('#')[0], copyUrlBtn, 'Скопійовано ✓');
+      });
+
+      function copyTextToClipboard(text, buttonEl, successLabel) {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          const originalText = buttonEl.textContent;
+          buttonEl.textContent = successLabel;
+          setTimeout(() => {
+            buttonEl.textContent = originalText;
+          }, 1800);
+        } catch (err) {
+          // Fallback ігнорується
+        }
+        document.body.removeChild(tempInput);
+      }
+
+      projectorToggleBtn.addEventListener('click', () => {
+        state.projectorMode = !state.projectorMode;
+        applyProjectorMode();
+        saveState();
+      });
+
+      restartTopBtn.addEventListener('click', () => {
+        resetModal.classList.remove('hidden');
+        cancelResetBtn.focus();
+      });
+
+      cancelResetBtn.addEventListener('click', () => {
+        resetModal.classList.add('hidden');
+      });
+
+      confirmResetBtn.addEventListener('click', () => {
+        resetModal.classList.add('hidden');
+        resetAllProgress();
+      });
+
+      resetModal.addEventListener('click', e => {
+        if (e.target === resetModal) resetModal.classList.add('hidden');
+      });
+
+      startQuizBtn.addEventListener('click', () => {
+        state.currentQuestionIndex = 0;
+        showScreen('quiz');
+      });
+
+      prevQuestionBtn.addEventListener('click', () => {
+        clearAutoAdvanceTimer();
+        if (state.currentQuestionIndex > 0) {
+          state.currentQuestionIndex -= 1;
+          saveState();
+          renderQuizQuestion(true, false);
+        }
+      });
+
+      nextQuestionBtn.addEventListener('click', () => {
+        clearAutoAdvanceTimer();
+        const idx = state.currentQuestionIndex;
+        if (state.answers[idx] === null) return;
+
+        if (idx < QUIZ_QUESTIONS.length - 1) {
+          state.currentQuestionIndex += 1;
+          saveState();
+          renderQuizQuestion(true, false);
+        } else {
+          showScreen('result');
+        }
+      });
+
+      retryFromResultBtn.addEventListener('click', () => {
+        resetAllProgress();
+      });
+
+      toDiscussionBtn.addEventListener('click', () => {
+        showScreen('discussion');
+      });
+
+      discussionForm.addEventListener('submit', async e => {
+        e.preventDefault();
+        const noteText = discussionInput.value.trim();
+        state.discussionNote = noteText;
+        state.discussionSubmitted = true;
+        saveState();
+
+        if (noteText) {
+          const score = calculateTotalScore();
+          const rank = getRankByScore(score).title;
+          await sendToGoogleSheet({
+            type: 'discussion',
+            note: noteText,
+            score: `${score}/20`,
+            rank: rank
+          });
+        }
+
+        discussionSavedSubtext.textContent = 'Твою відповідь прийнято! Можеш поділитися нею вголос під час дискусії.';
+        renderDiscussionScreen();
+      });
+
+      skipDiscussionBtn.addEventListener('click', () => {
+        showScreen('result');
+      });
+
+      backToResultBtn.addEventListener('click', () => {
+        showScreen('result');
+      });
+
+      // Перехід до форми запису на практику / роботу
+      function openApplyFrom(sourceScreen) {
+        state.previousScreenBeforeApply = sourceScreen;
+        applySuccessBox.classList.add('hidden');
+        errorFullName.classList.add('hidden');
+        errorPhone.classList.add('hidden');
+        errorAge.classList.add('hidden');
+        showScreen('apply');
+      }
+
+      openApplyFromStartBtn.addEventListener('click', () => openApplyFrom('start'));
+      openApplyFromResultBtn.addEventListener('click', () => openApplyFrom('result'));
+      openApplyFromDiscussionBtn.addEventListener('click', () => openApplyFrom('discussion'));
+
+      formatPillBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.applyFormat = btn.dataset.format;
+          saveState();
+          renderApplyScreen();
+        });
+      });
+
+      applyForm.addEventListener('submit', async e => {
+        e.preventDefault();
+
+        const fullNameVal = applyFullName.value.trim();
+        const phoneVal = applyPhone.value.trim();
+        const ageNum = Number(applyAge.value);
+
+        const isNameValid = fullNameVal.length >= 3;
+        const digitsCount = phoneVal.replace(/\D/g, '').length;
+        const isPhoneValid = digitsCount >= 9 && digitsCount <= 15;
+        const isAgeValid = Number.isInteger(ageNum) && ageNum >= 15 && ageNum <= 70;
+
+        errorFullName.classList.toggle('hidden', isNameValid);
+        errorPhone.classList.toggle('hidden', isPhoneValid);
+        errorAge.classList.toggle('hidden', isAgeValid);
+
+        if (!isNameValid || !isPhoneValid || !isAgeValid) {
+          return;
+        }
+
+        submitApplyBtn.disabled = true;
+
+        const score = calculateTotalScore();
+        const rank = getRankByScore(score).title;
+
+        await sendToGoogleSheet({
+          type: 'lead',
+          format: state.applyFormat,
+          fullName: fullNameVal,
+          phone: phoneVal,
+          age: ageNum,
+          score: `${score}/20`,
+          rank: rank
+        });
+
+        submitApplyBtn.disabled = false;
+        applyFullName.value = '';
+        applyPhone.value = '';
+        applyAge.value = '';
+
+        applySuccessSubtext.textContent = 'Дякуємо за інтерес до SJ Profil! Твою заявку надіслано.';
+        applySuccessBox.classList.remove('hidden');
+      });
+
+      returnFromApplyBtn.addEventListener('click', () => {
+        const target = state.previousScreenBeforeApply || 'start';
+        showScreen(target);
+      });
+
+      // Керування клавіатурою
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          if (!resetModal.classList.contains('hidden')) resetModal.classList.add('hidden');
+          if (!qrModal.classList.contains('hidden')) qrModal.classList.add('hidden');
+          return;
+        }
+
+        if (state.screen !== 'quiz') return;
+
+        if (e.key === '1' || e.key === '2' || e.key === '3') {
+          e.preventDefault();
+          const optionIdx = Number(e.key) - 1;
+          handleSelectOption(optionIdx);
+        } else if (e.key === 'Enter') {
+          const activeTag = document.activeElement ? document.activeElement.tagName : '';
+          if (activeTag === 'BUTTON') return;
+
+          const idx = state.currentQuestionIndex;
+          if (state.answers[idx] !== null && !nextQuestionBtn.disabled) {
+            e.preventDefault();
+            nextQuestionBtn.click();
+          }
+        }
+      });
+
+      /* ========================================================================
+         9. Початкова ініціалізація при завантаженні сторінки
+         ======================================================================== */
+      applyProjectorMode();
+      showScreen(state.screen);
+    })();
+  </script>
+</body>
+</html>
